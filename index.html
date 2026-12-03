@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#1f4e8c">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' blob: data: https:; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<title>Recepty</title>
+<!--
+  Recepty – mobilní aplikace (PWA) pro projekt 26_13_Recepty, optimalizováno pro Samsung Galaxy S23 (Chrome / Samsung Internet).
+  Data: soubory .md ve složce 26_13_Recepty na Google Disku (07_final, 08_kos). Aplikace nic neposílá jinam než na Google Disk
+  přihlášeného uživatele; kód je statický (GitHub Pages), recepty v něm nejsou.
+  Soubory: config.js (Client ID) · recipe.js (formát, kopie z Recepty.html) · store.js (Disk, offline cache) · app.js (UI) · sw.js (offline)
+-->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="bar">
+  <button id="bBack" class="ico hidden" aria-label="Zpět">←</button>
+  <h1 id="bTitle">Recepty</h1>
+  <span id="bStatus" class="status" aria-live="polite"></span>
+  <button id="bSync" class="ico" aria-label="Obnovit z Disku">⟳</button>
+  <button id="bSet" class="ico" aria-label="Nastavení">⚙</button>
+</header>
+<main id="view"></main>
+<footer id="dock"></footer>
+<div id="scrim" class="hidden"></div>
+<section id="sheet" class="hidden" role="dialog" aria-modal="true"></section>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px">Aplikace potřebuje zapnutý JavaScript.</p></noscript>
+<script src="config.js"></script>
+<script src="recipe.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
